@@ -114,7 +114,7 @@ const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const GRIP = '<svg viewBox="0 0 18 18" fill="currentColor"><circle cx="6" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="6" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="6" cy="14" r="1.6"/><circle cx="12" cy="14" r="1.6"/></svg>';
 
 // The list key lives in the link (#key) and is remembered on this device.
-let key = location.hash.slice(1);
+let key = decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9_-]/g, '');
 try { if (key) localStorage.setItem('listKey', key); else key = localStorage.getItem('listKey') || ''; } catch (e) {}
 
 const year = C.year || new Date().getFullYear();
@@ -129,7 +129,10 @@ if (!key || !C.supabaseUrl || C.supabaseUrl.includes('YOUR')) {
   $('addBtn').hidden = true;
 } else {
   db = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { global: { headers: { 'x-list-key': key } } });
-  load();
+  db.rpc('has_list_key').then(({ data }) => {
+    if (data === false) { $('sub').textContent = 'Wrong key in this link'; $('main').innerHTML = '<p class="gate">This link has the wrong key, so nothing can be saved. Open the full link you were sent again.</p>'; $('addBtn').hidden = true; }
+    else load();
+  });
 }
 
 function nowMonth() { const d = new Date(); return d.getFullYear() === year ? d.getMonth() + 1 : (d.getFullYear() < year ? 1 : 0); }
@@ -281,7 +284,7 @@ function toast(msg, undo) {
 
 // Pick up changes from the other phone: on return to the page, and every 8 seconds while it's open.
 let dragging = false;
-const refresh = () => { if (db && !document.hidden && !$('dlg').open && !dragging) load(); };
+const refresh = () => { if (db && papers && !document.hidden && !$('dlg').open && !dragging) load(); };
 document.addEventListener('visibilitychange', refresh);
 window.addEventListener('focus', refresh);
 setInterval(refresh, 8000);
