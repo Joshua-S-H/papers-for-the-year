@@ -9,64 +9,113 @@
 <title>Papers for the year</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a6b'/%3E%3Cpath d='M10 7h9l4 4v14H10z' fill='%23fff'/%3E%3Cpath d='M13 16l3 3 5-6' stroke='%23ff6b3d' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Libre+Baskerville:wght@400;700&family=Courier+Prime&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0e1330);--card:light-dark(#fff,#18204a);--ink:light-dark(#141a33,#eef0fa);--mute:light-dark(#5d6488,#a3a9cc);--line:light-dark(#dde0ee,#2a3365);--hero:#1b2a6b;--acc:#ff6b3d;--accink:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0e1330);--card:light-dark(#fff,#18204a);--ink:light-dark(#141a33,#eef0fa);--mute:light-dark(#5d6488,#a3a9cc);--line:light-dark(#dde0ee,#2a3365);--hero:#1b2a6b;--herotx:#fff;--herosub:#c9d0f5;--acc:#ff6b3d;--accink:#fff;--chip:light-dark(#e8ebfa,#2a3570);--chipink:light-dark(#1b2a6b,#dfe4ff);--hf:Newsreader,Georgia,serif;--bf:Inter,system-ui,sans-serif;--mf:var(--bf);--r:14px;--trk:rgba(255,255,255,.18)}
+/* Oxblood binding: library leather, gilt accents, roman numerals */
+[data-skin=library]{--bg:light-dark(#f6f1ea,#1a1114);--card:light-dark(#fffdf9,#271a1e);--ink:light-dark(#2a1a1e,#f3e9df);--mute:light-dark(#7a6468,#b9a7a6);--line:light-dark(#e6d9cc,#3d2a2f);--hero:#4a1424;--herotx:#f6e9d4;--herosub:#d9bfa0;--acc:#b8892b;--accink:#1e0f13;--chip:light-dark(#f1e6d6,#3a2529);--chipink:light-dark(#4a1424,#f1dcc0);--hf:"Cormorant Garamond",Georgia,serif;--bf:"Source Sans 3",system-ui,sans-serif;--r:6px;--trk:rgba(246,233,212,.2)}
+[data-skin=library] header{border-bottom:6px double var(--acc)}
+[data-skin=library] h1{font-weight:700;letter-spacing:.01em}
+[data-skin=library] h2{font-size:24px}
+[data-skin=library] h2 .rn{display:inline;color:var(--acc);font-weight:700}
+[data-skin=library] .title{font-size:20px;font-weight:600}
+/* Preprint: journal table of contents, black and white with one red */
+[data-skin=preprint]{--bg:light-dark(#fff,#111);--card:transparent;--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#d9d9d9,#333);--hero:light-dark(#fff,#111);--herotx:light-dark(#111,#f2f2f2);--herosub:light-dark(#555,#aaa);--acc:#e0301e;--accink:#fff;--chip:transparent;--chipink:#e0301e;--hf:"IBM Plex Serif",Georgia,serif;--bf:"IBM Plex Sans",system-ui,sans-serif;--mf:"IBM Plex Mono",monospace;--r:0;--trk:light-dark(#e6e6e6,#2b2b2b)}
+[data-skin=preprint] header{border-bottom:3px solid var(--ink);padding-bottom:20px}
+[data-skin=preprint] h1{font-style:italic;font-weight:500}
+[data-skin=preprint] section{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--line);padding-top:12px;margin:0 0 16px}
+[data-skin=preprint] h2{grid-column:1/-1;font:600 13px var(--mf);color:var(--mute);margin:0 0 6px}
+[data-skin=preprint] h2 .ar{display:block;grid-row:1/3;font:500 30px/1 var(--hf);color:var(--acc)}
+[data-skin=preprint] section{grid-template-areas:"n h" "n l" "n a"}
+[data-skin=preprint] h2{display:contents}
+[data-skin=preprint] h2 .ar{grid-area:n}
+[data-skin=preprint] h2 .nm{grid-area:h;font:600 13px var(--mf);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+[data-skin=preprint] ul{grid-area:l;gap:0}
+[data-skin=preprint] .small-add{grid-area:a;justify-self:start}
+[data-skin=preprint] li{border:0;border-bottom:1px solid var(--line);padding-inline:0}
+[data-skin=preprint] li:last-child{border-bottom:0}
+[data-skin=preprint] .links a{border:1px solid var(--acc);border-radius:0;font-family:var(--mf)}
+[data-skin=preprint] .tick span{border-radius:0}
+[data-skin=preprint] ul:empty::before{font-style:italic}
+[data-skin=preprint] .add{border-radius:0;box-shadow:none}
+/* Catalogue card: library index cards on a slate desk, stamped when read */
+[data-skin=catalogue]{--bg:light-dark(#3d5566,#1a252d);--card:light-dark(#fffef6,#f4f0e2);--ink:#23303b;--mute:#6b7480;--line:light-dark(#b9c7d2,#3a4a56);--hero:light-dark(#2c4050,#111a21);--herotx:#fdf7e7;--herosub:#bcd0dc;--acc:#c8402f;--accink:#fff;--chip:#e3ecf2;--chipink:#1d4e89;--hf:"Libre Baskerville",Georgia,serif;--bf:"Source Sans 3",system-ui,sans-serif;--mf:"Courier Prime",monospace;--r:3px;--trk:rgba(253,247,231,.18)}
+[data-skin=catalogue] h1{font-size:clamp(28px,7vw,40px)}
+[data-skin=catalogue] h2{color:#fdf7e7;font-size:17px}
+[data-skin=catalogue] h2 small{color:#bcd0dc}
+[data-skin=catalogue] section.now h2::after{background:#fdf7e7;color:var(--acc)}
+[data-skin=catalogue] li{color:var(--ink);border:0;box-shadow:0 2px 0 rgba(0,0,0,.18);background:var(--card) linear-gradient(transparent 22px,var(--acc) 22px,var(--acc) 23px,transparent 23px) no-repeat;padding-top:28px;position:relative}
+[data-skin=catalogue] .title{font-size:16px;line-height:1.4}
+[data-skin=catalogue] .meta{font-family:var(--mf)}
+[data-skin=catalogue] li.read .title{text-decoration:none;color:var(--ink)}
+[data-skin=catalogue] li.read::after{content:"READ";position:absolute;right:52px;top:6px;font:700 15px var(--mf);color:var(--acc);border:2px solid var(--acc);padding:1px 7px;transform:rotate(-8deg);opacity:.85;pointer-events:none}
+[data-skin=catalogue] ul:empty{border-color:rgba(253,247,231,.35)}
+[data-skin=catalogue] ul:empty::before{color:#d5e1e8}
+[data-skin=catalogue] .small-add{color:#d5e1e8}
+[data-skin=catalogue] .tick span{border-radius:3px}
+[data-skin=catalogue] dialog{--ink:light-dark(#23303b,#23303b)}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-h1,h2,.title{font-family:Newsreader,Georgia,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--bf);overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+h1,h2,.title,form h3{font-family:var(--hf)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:var(--hero);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 26px}
+header{background:var(--hero);color:var(--herotx);padding:calc(28px + env(safe-area-inset-top)) 20px 26px}
 .wrap{max-width:640px;margin:0 auto}
 h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 0 6px;font-weight:600}
-.sub{color:#c9d0f5;margin:0 0 18px}
+.sub{color:var(--herosub);margin:0 0 18px}
 .bar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
-.bar i{height:10px;border-radius:5px;background:rgba(255,255,255,.18)}
+.bar i{height:10px;border-radius:var(--r);background:var(--trk)}
 .bar i.on{background:var(--acc)}
-.bar i.now{box-shadow:0 0 0 2px #fff inset}
+.bar i.now{box-shadow:0 0 0 2px var(--herotx) inset}
 main{padding:8px 14px}
 section{margin:18px 0}
 h2{font-size:20px;margin:0 6px 8px;display:flex;align-items:baseline;gap:8px;font-weight:600}
-h2 small{font:500 13px Inter,sans-serif;color:var(--mute)}
-section.now h2::after{content:"this month";font:600 12px Inter,sans-serif;background:var(--acc);color:var(--accink);padding:2px 8px;border-radius:99px}
-ul{list-style:none;margin:0;padding:0;min-height:58px;border-radius:14px;display:grid;gap:8px}
+h2 .rn,h2 .ar{display:none}
+h2 small{font:500 13px var(--bf);color:var(--mute)}
+section.now h2::after{content:"this month";font:600 12px var(--bf);background:var(--acc);color:var(--accink);padding:2px 8px;border-radius:99px;align-self:center}
+[data-skin=preprint] section.now h2 .nm::after{content:" · this month";color:var(--acc)}
+[data-skin=preprint] section.now h2::after{display:none}
+ul{list-style:none;margin:0;padding:0;min-height:58px;border-radius:var(--r);display:grid;gap:8px}
 ul:empty{border:2px dashed var(--line)}
 ul:empty::before{content:"Nothing yet: drag a paper here or tap + Add";color:var(--mute);font-size:14px;padding:17px 14px}
-li{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:4px;padding:6px 4px 6px 6px}
+li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;align-items:center;gap:4px;padding:6px 4px 6px 6px}
 li.read .title{text-decoration:line-through;text-decoration-color:var(--acc);color:var(--mute)}
 .tick{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
 .tick span{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center}
 li.read .tick span{background:var(--acc);border-color:var(--acc)}
-li.read .tick span::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+li.read .tick span::after{content:"";width:10px;height:6px;border:solid var(--accink);border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
 .body{flex:1;border:0;background:none;text-align:start;padding:6px 4px;min-height:44px}
 .title{font-size:18px;line-height:1.25;display:block;font-weight:500;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:3px}
 .links{display:flex;gap:6px;flex:none}
-.links a{font-size:13px;font-weight:600;color:var(--hero);background:light-dark(#e8ebfa,#2a3570);color:light-dark(#1b2a6b,#dfe4ff);padding:9px 10px;border-radius:10px;text-decoration:none;min-height:40px;display:grid;place-items:center}
+.links a{font-size:13px;font-weight:600;background:var(--chip);color:var(--chipink);padding:9px 10px;border-radius:calc(var(--r) * .7);text-decoration:none;min-height:40px;display:grid;place-items:center}
 .grip{flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--mute);touch-action:none;cursor:grab}
 .grip svg{width:18px}
 .ghost{opacity:.35}
 .chosen{box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.add{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:var(--acc);color:var(--accink);border:0;border-radius:99px;padding:15px 28px;font-weight:600;font-size:17px;box-shadow:0 8px 24px rgba(255,107,61,.4);z-index:5}
+.add{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:var(--acc);color:var(--accink);border:0;border-radius:99px;padding:15px 28px;font-weight:600;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5}
 .small-add{border:0;background:none;color:var(--mute);font-size:14px;padding:10px 6px;min-height:44px}
 dialog{border:0;border-radius:20px 20px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--card);color:var(--ink);max-height:92vh}
+[data-skin=preprint] dialog{background:var(--bg);border-top:3px solid var(--ink);border-radius:0}
 @media(min-width:600px){dialog{border-radius:20px;margin:auto}}
-dialog::backdrop{background:rgba(10,14,40,.55)}
+dialog::backdrop{background:rgba(10,14,20,.55)}
 form{padding:22px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px}
-form h3{margin:0;font:600 24px Newsreader,serif}
+form h3{margin:0;font-size:24px;font-weight:600}
 label{display:grid;gap:5px;font-size:14px;font-weight:500;color:var(--mute)}
-input,select,textarea{color:var(--ink);font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+.opt{border:0;border-top:1px solid var(--line);margin:4px 0 0;padding:14px 0 0;display:grid;gap:14px}
+.opt legend{font-size:13px;color:var(--mute);padding:0 6px 0 0}
+input,select,textarea{color:var(--ink);font-size:16px;padding:12px;border:1px solid var(--line);border-radius:calc(var(--r) * .85);background:light-dark(rgba(0,0,0,.03),rgba(255,255,255,.05));width:100%}
 textarea{min-height:70px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row .grow{flex:1}
-.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:600;min-height:48px}
+.btn{border:0;border-radius:calc(var(--r) * .85);padding:13px 18px;font-weight:600;min-height:48px}
 .primary{background:var(--acc);color:var(--accink)}
 .ghostbtn{background:none;border:1px solid var(--line)}
 .danger{background:none;color:#d6332a;padding-inline:4px}
 .hint{font-size:13px;color:var(--mute);margin:0}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:9;max-width:92vw}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:9;max-width:92vw}
 #toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:36px}
 .gate{padding:40px 20px;text-align:center;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -86,11 +135,13 @@ textarea{min-height:70px;resize:vertical}
   <form id="form" method="dialog">
     <h3 id="dlgTitle">Add a paper</h3>
     <label>Title<input id="fTitle" required autocomplete="off" placeholder="e.g. Attention Is All You Need"></label>
-    <label>Link (optional)<input id="fUrl" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Paste a link"></label>
-    <label>PDF (optional)<input id="fPdf" type="file" accept="application/pdf,.pdf"></label>
-    <p class="hint" id="pdfNow" hidden></p>
     <label>Month<select id="fMonth"></select></label>
-    <label>Note for him (optional)<textarea id="fNote" placeholder="Why this one?"></textarea></label>
+    <fieldset class="opt"><legend>Optional</legend>
+    <label>Link<input id="fUrl" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Paste a link"></label>
+    <label>PDF<input id="fPdf" type="file" accept="application/pdf,.pdf"></label>
+    <p class="hint" id="pdfNow" hidden></p>
+    <label>Note for Josh<textarea id="fNote" placeholder="Why this one?"></textarea></label>
+    </fieldset>
     <div class="row">
       <button class="btn danger" id="delBtn" type="button" hidden>Delete</button>
       <span class="grow"></span>
@@ -107,6 +158,7 @@ textarea{min-height:70px;resize:vertical}
 {
 const C = window.CONFIG || {};
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ROMAN = ['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fixUrl = v => { v = v.trim(); return !v ? null : /^https?:\/\//i.test(v) ? v : 'https://' + v; };
@@ -117,6 +169,7 @@ const GRIP = '<svg viewBox="0 0 18 18" fill="currentColor"><circle cx="6" cy="4"
 let key = decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9_-]/g, '');
 try { if (key) localStorage.setItem('listKey', key); else key = localStorage.getItem('listKey') || ''; } catch (e) {}
 
+if (C.skin) document.documentElement.dataset.skin = C.skin;
 const year = C.year || new Date().getFullYear();
 document.title = (C.title || 'Papers') + ' ' + year;
 $('h1').textContent = (C.title || 'Papers for') + ' ' + year;
@@ -158,7 +211,7 @@ function render() {
   const groups = [...MONTHS.map((m, i) => [i + 1, m]), [0, 'Ideas for later']];
   $('main').innerHTML = groups.map(([n, name]) => `
     <section class="${n === nm ? 'now' : ''}" id="m${n}">
-      <h2>${name}${n === 0 ? ' <small>not scheduled yet</small>' : ''}</h2>
+      <h2><span class="rn">${ROMAN[n] || ''}</span><span class="ar">${n ? String(n).padStart(2, '0') : '—'}</span><span class="nm">${name}</span>${n === 0 ? ' <small>not scheduled yet</small>' : ''}</h2>
       <ul data-month="${n}">${papers.filter(p => p.month === n).map(card).join('')}</ul>
       ${n === 0 ? `<button class="small-add" type="button" data-add="0">+ Add an idea</button>` : ''}
     </section>`).join('');
