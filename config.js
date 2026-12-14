@@ -3,6 +3,6 @@
 window.CONFIG = {
   title: "Josh's papers for",
   year: 2027,
-  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
-  supabaseAnonKey: "YOUR-ANON-KEY"
+  supabaseUrl: "https://dhujkfybeluntwpeuoxc.supabase.co",
+  supabaseAnonKey: "sb_publishable_iwhW-ss7ySnuN31ItwbyoQ_7YbV_OIU"
 };

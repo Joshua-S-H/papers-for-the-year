@@ -15,6 +15,7 @@ create table if not exists public.papers (
 
 create schema if not exists private;
 create table if not exists private.list_key (key text not null);
+alter table private.list_key enable row level security;
 delete from private.list_key;
 insert into private.list_key values ('CHANGE-ME');
 
