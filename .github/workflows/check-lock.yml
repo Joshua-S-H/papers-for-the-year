@@ -1,0 +1,19 @@
+# Read-only check that the list can't be seen without the key from the link.
+name: Check the list is locked
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/check-lock.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try reading without the key, and with a wrong key
+        run: |
+          URL=$(grep -o 'https://[a-z0-9-]*\.supabase\.co' config.js)
+          KEY=$(grep supabaseAnonKey config.js | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "== read with no key:"; curl -s "$URL/rest/v1/papers?select=id,title" -H "apikey: $KEY"; echo
+          echo "== read with wrong key:"; curl -s "$URL/rest/v1/papers?select=id,title" -H "apikey: $KEY" -H "x-list-key: wrong"; echo
+          echo "== key check, no key:"; curl -s -X POST "$URL/rest/v1/rpc/has_list_key" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'; echo
+          echo "== key check, wrong key:"; curl -s -X POST "$URL/rest/v1/rpc/has_list_key" -H "apikey: $KEY" -H "x-list-key: wrong" -H "Content-Type: application/json" -d '{}'; echo
