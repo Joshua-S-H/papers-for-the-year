@@ -156,7 +156,9 @@ if (!key || !C.supabaseUrl || C.supabaseUrl.includes('YOUR')) {
   });
 }
 
-function nowMonth() { const d = new Date(); return d.getFullYear() === year ? d.getMonth() + 1 : (d.getFullYear() < year ? 1 : 0); }
+function nowMonth() { const d = new Date(); return d.getFullYear() === year ? d.getMonth() + 1 : 0; }
+// Months of the year already under way: 0 before it starts, 12 once it's over.
+function elapsed() { const d = new Date(); return d.getFullYear() < year ? 0 : d.getFullYear() > year ? 12 : d.getMonth() + 1; }
 
 async function load() {
   const { data, error } = await db.from('papers').select('*').order('month').order('position');
@@ -173,7 +175,7 @@ function render() {
   const nm = nowMonth();
   $('sub').textContent = `We present a reading list of twelve papers, one for each month of ${year}, selected by M. and to be read by J. ` +
     `Papers may be added, moved between months by dragging, and ticked off once read. ` +
-    `At the time of writing, ${sched} of 12 months have a paper assigned and ${read} ${read === 1 ? 'paper has' : 'papers have'} been read (Figure 1)` +
+    (elapsed() === 0 ? `The reading year has not yet begun. ` : '') + `At the time of writing, ${sched} of 12 months have a paper assigned and ${read} ${read === 1 ? 'paper has' : 'papers have'} been read (Figure 1)` +
     (ideas ? `, with ${ideas} further ${ideas === 1 ? 'candidate' : 'candidates'} held in Appendix A.` : '.');
   draw();
   let ref = 0;
@@ -195,8 +197,8 @@ function render() {
 function draw() {
   const svg = $('fig'), W = svg.clientWidth || 340, H = 180, L = 30, R = 8, T = 10, B = 34;
   const x = m => L + (W - L - R) * (m / 12), y = v => T + (H - T - B) * (1 - v / 12);
-  const nm = nowMonth(), last = nm || 12;
-  const cum = [0];
+  const nm = nowMonth(), last = elapsed();
+  const cum = [papers.filter(p => p.read_at && new Date(p.read_at).getFullYear() < year).length];
   for (let m = 1; m <= 12; m++) cum.push(papers.filter(p => p.read_at && (new Date(p.read_at).getFullYear() < year || (new Date(p.read_at).getFullYear() === year && new Date(p.read_at).getMonth() < m))).length);
   const pts = cum.slice(0, last + 1).map((v, m) => `${x(m).toFixed(1)},${y(Math.min(v, 12)).toFixed(1)}`).join(' ');
   let g = `<line x1="${L}" y1="${y(0)}" x2="${x(12)}" y2="${y(0)}" stroke="#111"/><line x1="${L}" y1="${y(0)}" x2="${L}" y2="${T}" stroke="#111"/>`;
@@ -205,7 +207,7 @@ function draw() {
   g += `<text x="${(L + x(12)) / 2}" y="${H - 2}" font-size="12" text-anchor="middle" font-style="italic">month</text>`;
   g += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(12)}" y2="${y(12)}" stroke="#111" stroke-dasharray="4 4" stroke-width="1"/>`;
   g += `<polyline points="${pts}" fill="none" stroke="#c0392b" stroke-width="2"/>`;
-  cum.slice(1, last + 1).forEach((v, i) => g += `<circle cx="${x(i + 1)}" cy="${y(Math.min(v, 12))}" r="3" fill="#c0392b"/>`);
+  cum.slice(0, last + 1).forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(Math.min(v, 12))}" r="3" fill="#c0392b"/>`);
   svg.innerHTML = g;
 }
 const ro = new ResizeObserver(() => { if (papers) draw(); });
