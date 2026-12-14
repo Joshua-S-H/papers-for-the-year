@@ -68,6 +68,12 @@ label{display:grid;gap:4px;font-size:15px}
 .opt{border:0;border-top:1px solid var(--ink);margin:6px 0 0;padding:12px 0 0;display:grid;gap:14px}
 .opt legend{font-style:italic;font-size:15px;padding:0 8px 0 0}
 input,select,textarea{color:var(--ink);font:16px LM,Georgia,serif;padding:11px;border:1px solid #999;border-radius:0;background:#fff;width:100%}
+.pdfrow{display:grid;gap:4px;font-size:15px}
+.file{display:flex;align-items:center;gap:12px;cursor:pointer}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.file .btn{display:inline-grid;place-items:center;flex:none}
+.file input:focus-visible+.btn{outline:2px solid var(--link);outline-offset:2px}
+.file em{color:var(--mute);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 textarea{min-height:70px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row .grow{flex:1}
@@ -107,7 +113,9 @@ textarea{min-height:70px;resize:vertical}
     <label>Month<select id="fMonth"></select></label>
     <fieldset class="opt"><legend>Optional</legend>
     <label>Link<input id="fUrl" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Paste a link"></label>
-    <label>PDF<input id="fPdf" type="file" accept="application/pdf,.pdf"></label>
+    <div class="pdfrow"><span>PDF</span>
+      <label class="file"><input id="fPdf" type="file" accept="application/pdf,.pdf"><span class="btn">Choose PDF…</span><em id="pdfName">no file chosen</em></label>
+    </div>
     <p class="hint" id="pdfNow" hidden></p>
     <label>Note for Josh<textarea id="fNote" placeholder="Why this one?"></textarea></label>
     </fieldset>
@@ -254,6 +262,7 @@ document.addEventListener('click', async e => {
   }
 });
 
+$('fPdf').onchange = () => { $('pdfName').textContent = $('fPdf').files[0]?.name || 'no file chosen'; };
 $('addBtn').onclick = () => openDlg(null);
 $('cancelBtn').onclick = () => $('dlg').close();
 
@@ -266,6 +275,7 @@ function openDlg(p, month) {
   $('fUrl').value = p?.url || '';
   $('fNote').value = p?.note || '';
   $('fPdf').value = '';
+  $('pdfName').textContent = 'no file chosen';
   $('pdfNow').hidden = !p?.pdf_url;
   $('pdfNow').textContent = p?.pdf_url ? 'A PDF is attached. Choose a file to replace it.' : '';
   $('delBtn').hidden = !p;
