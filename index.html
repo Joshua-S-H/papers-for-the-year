@@ -135,7 +135,7 @@ function nowMonth() { const d = new Date(); return d.getFullYear() === year ? d.
 
 async function load() {
   const { data, error } = await db.from('papers').select('*').order('month').order('position');
-  if (error) return toast('Could not load: ' + error.message);
+  if (error) { $('sub').textContent = 'Could not load the list'; return toast('Could not load: ' + error.message); }
   papers = data;
   render();
 }

@@ -28,6 +28,11 @@ language sql stable security definer set search_path = '' as $$
   );
 $$;
 
+-- New Supabase projects don't expose new tables to the API automatically.
+grant usage on schema public to anon;
+grant select, insert, update, delete on public.papers to anon;
+grant execute on function public.has_list_key() to anon;
+
 alter table public.papers enable row level security;
 drop policy if exists "key holders" on public.papers;
 create policy "key holders" on public.papers
@@ -40,3 +45,6 @@ on conflict (id) do nothing;
 drop policy if exists "upload pdfs" on storage.objects;
 create policy "upload pdfs" on storage.objects
   for insert to anon with check (bucket_id = 'pdfs');
+drop policy if exists "read pdfs" on storage.objects;
+create policy "read pdfs" on storage.objects
+  for select to anon using (bucket_id = 'pdfs');
