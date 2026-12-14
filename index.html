@@ -86,7 +86,7 @@ textarea{min-height:70px;resize:vertical}
   <form id="form" method="dialog">
     <h3 id="dlgTitle">Add a paper</h3>
     <label>Title<input id="fTitle" required autocomplete="off" placeholder="e.g. Attention Is All You Need"></label>
-    <label>Link (optional)<input id="fUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste a link"></label>
+    <label>Link (optional)<input id="fUrl" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Paste a link"></label>
     <label>PDF (optional)<input id="fPdf" type="file" accept="application/pdf,.pdf"></label>
     <p class="hint" id="pdfNow" hidden></p>
     <label>Month<select id="fMonth"></select></label>
@@ -109,6 +109,7 @@ const C = window.CONFIG || {};
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fixUrl = v => { v = v.trim(); return !v ? null : /^https?:\/\//i.test(v) ? v : 'https://' + v; };
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const GRIP = '<svg viewBox="0 0 18 18" fill="currentColor"><circle cx="6" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="6" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="6" cy="14" r="1.6"/><circle cx="12" cy="14" r="1.6"/></svg>';
 
@@ -120,7 +121,7 @@ const year = C.year || new Date().getFullYear();
 document.title = (C.title || 'Papers') + ' ' + year;
 $('h1').textContent = (C.title || 'Papers for') + ' ' + year;
 
-let papers = [], editing = null, sortables = [], db = null;
+let papers = null, editing = null, sortables = [], db = null;
 
 if (!key || !C.supabaseUrl || C.supabaseUrl.includes('YOUR')) {
   $('sub').textContent = '';
@@ -136,6 +137,7 @@ function nowMonth() { const d = new Date(); return d.getFullYear() === year ? d.
 async function load() {
   const { data, error } = await db.from('papers').select('*').order('month').order('position');
   if (error) { $('sub').textContent = 'Could not load the list'; return toast('Could not load: ' + error.message); }
+  if (JSON.stringify(data) === JSON.stringify(papers)) return;
   papers = data;
   render();
 }
@@ -160,7 +162,7 @@ function render() {
   sortables.forEach(s => s.destroy());
   sortables = [...document.querySelectorAll('main ul')].map(ul => Sortable.create(ul, {
     group: 'papers', handle: '.grip', animation: 160, ghostClass: 'ghost', chosenClass: 'chosen',
-    delay: 0, onEnd: moved
+    delay: 0, onStart: () => { dragging = true; }, onEnd: e => { dragging = false; moved(e); }
   }));
 }
 
@@ -232,7 +234,7 @@ $('form').addEventListener('submit', async e => {
   const btn = $('saveBtn');
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
-    const row = { title: $('fTitle').value.trim(), url: $('fUrl').value.trim() || null, note: $('fNote').value.trim() || null, month: +$('fMonth').value };
+    const row = { title: $('fTitle').value.trim(), url: fixUrl($('fUrl').value), note: $('fNote').value.trim() || null, month: +$('fMonth').value };
     const file = $('fPdf').files[0];
     if (file) {
       if (file.size > 45e6) throw new Error('That PDF is over 45 MB');
@@ -277,8 +279,12 @@ function toast(msg, undo) {
   clearTimeout(tt); tt = setTimeout(() => $('toast').style.display = 'none', undo ? 6000 : 2500);
 }
 
-// Pick up the other person's changes when the page comes back into view.
-document.addEventListener('visibilitychange', () => { if (db && !document.hidden && !$('dlg').open) load(); });
+// Pick up changes from the other phone: on return to the page, and every 8 seconds while it's open.
+let dragging = false;
+const refresh = () => { if (db && !document.hidden && !$('dlg').open && !dragging) load(); };
+document.addEventListener('visibilitychange', refresh);
+window.addEventListener('focus', refresh);
+setInterval(refresh, 8000);
 }
 </script>
 </body>
